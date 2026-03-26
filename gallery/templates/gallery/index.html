@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria | Curated Aesthetic Gallery</title>
+    <meta name="description"
+        content="Explore Aetheria, a high-end digital gallery dedicated to aesthetic visuals, minimalist design, and ethereal imagery.">
+    <link rel="stylesheet" href="{% static 'gallery/css/style.css' %}">
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">Aetheria</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}" class="active">Collections</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'upload' %}">Upload</a></li>
+            {% endif %}
+            <li><a href="{% url 'artist' %}">The Artist</a></li>
+            <li><a href="{% url 'exhibitions' %}">Exhibitions</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="app-container">
+        <section class="hero">
+            <p>Vol. 01 — Essence of Light</p>
+            <h1>Immersive <br> Aesthetics</h1>
+            <p>A curated collection of visual moments that capture the essence of light, shadow, and digital soul.</p>
+        </section>
+
+        <!-- Filter & Search Control -->
+        <div class="filter-bar">
+            <form action="{% url 'index' %}" method="get" class="search-form">
+                <input type="text" name="q" placeholder="Search aesthetics..." value="{{ request.GET.q }}">
+                <button type="submit">Search</button>
+            </form>
+
+
+        </div>
+
+        <section class="gallery" id="image-gallery">
+            <!-- Gallery items will be injected or hardcoded for stability -->
+            {% for image in images %}
+            <div class="gallery-item">
+                <img src="{% if image.image %}{{ image.image.url }}{% else %}{{ image.image_url }}{% endif %}"
+                    alt="{{ image.title }}" loading="lazy">
+                <div class="item-info">
+                    <h3>{{ image.title }}</h3>
+
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer
+        style="padding: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">
+        &copy; 2026 AETHERIA GALLERY. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script src="{% static 'gallery/js/script.js' %}"></script>
+</body>
+
+</html>

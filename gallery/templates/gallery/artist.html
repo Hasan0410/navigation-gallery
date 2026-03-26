@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artist | Aetheria</title>
+    <link rel="stylesheet" href="{% static 'gallery/css/style.css' %}">
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">Aetheria</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Collections</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'upload' %}">Upload</a></li>
+            {% endif %}
+            <li><a href="{% url 'artist' %}" class="active">The Artist</a></li>
+            <li><a href="{% url 'exhibitions' %}">Exhibitions</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="app-container artist-page">
+        <section class="artist-profile">
+            <div class="profile-image">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1000"
+                    alt="Artist Portrait">
+                <div class="shine"></div>
+            </div>
+
+            <div class="profile-content">
+                <span class="subtitle">Creative Visionary</span>
+                <h1>Elena Vance</h1>
+
+                <p class="bio">
+                    Elena works at the intersection of digital dreams and tangible reality. Her work explores the
+                    fragility of light and the permanence of shadow, creating visual narratives that challenge
+                    perception.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="number">120+</span>
+                        <span class="label">Artworks</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">15</span>
+                        <span class="label">Exhibitions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">4.2k</span>
+                        <span class="label">Collectors</span>
+                    </div>
+                </div>
+
+                <div class="philosophy">
+                    <h3>Philosophy</h3>
+                    <p>"Art is not about what you see, but what you make others see. In the digital void, I seek to find
+                        the pulse of humanity."</p>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-btn">Instagram</a>
+                    <a href="#" class="social-btn">Twitter</a>
+                    <a href="#" class="social-btn">Behance</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        style="padding: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">
+        &copy; 2026 AETHERIA GALLERY. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script src="{% static 'gallery/js/script.js' %}"></script>
+</body>
+
+</html>

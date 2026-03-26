@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exhibitions | Aetheria</title>
+    <link rel="stylesheet" href="{% static 'gallery/css/style.css' %}">
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">Aetheria</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Collections</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'upload' %}">Upload</a></li>
+            {% endif %}
+            <li><a href="{% url 'artist' %}">The Artist</a></li>
+            <li><a href="{% url 'exhibitions' %}" class="active">Exhibitions</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="app-container">
+        <section class="hero-small">
+            <h1>Curated Moments</h1>
+            <p>Past, present, and future showcases of digital transcendence.</p>
+        </section>
+
+        <section class="exhibitions-list">
+            <div class="exhibition-card upcoming">
+                <span class="status">Upcoming</span>
+                <div class="date">Dec 2026</div>
+                <div class="details">
+                    <h2>Lumina: The Light Within</h2>
+                    <p class="location">Tokyo Art District, Japan</p>
+                    <p class="desc">An immersive exploration of bioluminescence and digital rendering.</p>
+                    <a href="#" class="btn-rsvp">RSVP</a>
+                </div>
+            </div>
+
+            <div class="exhibition-card">
+                <div class="date">Mar 2027</div>
+                <div class="details">
+                    <h2>Void & Form</h2>
+                    <p class="location">The High Line, New York</p>
+                    <p class="desc">Challenging the perception of negative space in modern architecture.</p>
+                </div>
+            </div>
+
+            <div class="exhibition-card past">
+                <span class="status">Past</span>
+                <div class="date">Aug 2025</div>
+                <div class="details">
+                    <h2>Digital Echoes</h2>
+                    <p class="location">Tate Modern, London</p>
+                    <p class="desc">Retrospective of early 21st century digital art movements.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        style="padding: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">
+        &copy; 2026 AETHERIA GALLERY. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script src="{% static 'gallery/js/script.js' %}"></script>
+</body>
+
+</html>

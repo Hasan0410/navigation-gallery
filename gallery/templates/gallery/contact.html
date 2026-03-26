@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Aetheria</title>
+    <link rel="stylesheet" href="{% static 'gallery/css/style.css' %}">
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">Aetheria</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Collections</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'upload' %}">Upload</a></li>
+            {% endif %}
+            <li><a href="{% url 'artist' %}">The Artist</a></li>
+            <li><a href="{% url 'exhibitions' %}">Exhibitions</a></li>
+            <li><a href="{% url 'contact' %}" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="app-container">
+        <section class="contact-grid">
+            <div class="contact-info">
+                <h1>Let's Create.</h1>
+                <p>Available for commissions, installations, and digital collaborations.</p>
+                <div class="detail-block">
+                    <span>Studio</span>
+                    <p>420 Neon Blvd, Cyber District<br>New York, NY 10012</p>
+                </div>
+                <div class="detail-block">
+                    <span>Direct</span>
+                    <p>hello@aetheria.art<br>+1 (555) 019-2834</p>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" class="form-input" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-input" placeholder="email@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea class="form-input" rows="5" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        style="padding: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px;">
+        &copy; 2026 AETHERIA GALLERY. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script src="{% static 'gallery/js/script.js' %}"></script>
+</body>
+
+</html>
