@@ -44,4 +44,3 @@ A simple Django-based image gallery app featuring:
 
 - `gallery/views.py` uses `user_passes_test(lambda u: u.is_staff)` for upload.
 - Search uses `Image.objects.filter(title__icontains=query)`.
-
